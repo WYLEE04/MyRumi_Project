@@ -1,11 +1,17 @@
 🏠 MyRumi (마이루미): 시니어 고립 예방 및 생활 지원을 위한 AI 기반 케어 서비스
+
 제1회 Google-아주대학교 AI융합캡스톤디자인 대회 출품, 아주대학교 미디어프로젝트 출품
 
 
+
 🌟 프로젝트 개요 (Project Overview)
+
 MyRumi는 고령화 사회의 독거노인 고립 문제와 돌봄 인력 부족을 해결하기 위해 개발된 시니어 특화 AI 에이전트입니다. 사용자의 정서, 행동, 일정 데이터를 통합 분석하여 정서적 교감(Connect), 기억 보조(Memory), 생활 보호(Care)를 동시에 제공합니다.
 
-🏗️ 시스템 아키텍처 (System Architecture)
+
+
+시스템 아키텍처 (System Architecture)
+
 본 프로젝트는 확장성과 도메인 특화를 위해 **Spring Boot(운영)**와 **FastAPI(추론)**를 분리
 
 1. Backend Server (Spring Boot)
