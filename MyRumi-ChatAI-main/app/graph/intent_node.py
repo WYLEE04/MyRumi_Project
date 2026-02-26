@@ -1,0 +1,99 @@
+from app.graph.state import GraphState
+
+def intent_node(state: GraphState):
+    print("🟠 intent_node 실행")
+
+    text = state["user_input"]
+    text_clean = text.replace(" ", "")
+
+    # ------------------------------
+    # CONNECT (복지 연결 + 가족 연결 + 안부 대화)
+    # ------------------------------
+    connect_keywords = [
+        # 기본 대화
+        "안녕", "고마워", "오늘", "날씨", "대화", "응", "그래",
+
+        # 복지 연결 관련
+        "배우", "배우고", "배우고싶", "하고싶", "해보고", "가보고", "가고싶",
+        "취미", "관심", "활동", "수업", "강좌", "참여", "프로그램",
+
+        # 가족 연결 관련
+        "가족", "아들", "딸", "손주", "남편", "아내", "어머니", "아버지",
+        "보고싶", "그립", "전화", "연락"
+    ]
+
+    if any(kw in text_clean for kw in connect_keywords):
+        return {**state, "intent": "connect"}
+
+
+    # ------------------------------
+    # MEMORY (일정, 알람, 반복 질문)
+    # ------------------------------
+    memory_keywords = [
+        # 일정 생성/조회/수정 등 공통 키워드
+        "일정", "스케줄", "약속", "기억", "약",
+
+        # 알람 관련
+        "알람", "리마인드", "깨워줘",
+
+        # 반복 질문 관련
+        "다시말", "뭐라했지", "뭐라고했지", "기억안나", "몇시지"
+    ]
+
+    if any(kw in text_clean for kw in memory_keywords):
+        return {**state, "intent": "memory"}
+
+
+    # ------------------------------
+    # CARE (건강/위험/증상/감정)
+    # ------------------------------
+    risk_keywords = [
+        "쓰러질", "숨이안", "숨이막혀",
+        "119", "위험", "살려줘", "도와줘",
+        "심장", "호흡곤란"
+    ]
+
+    positive_keywords = [
+        "행복", "기뻐", "좋아", "고마워", "감사", "재밌", "즐거워"
+    ]
+
+    neutral_keywords = [
+        "괜찮아", "별일없어", "차분", "평온", "그럭저럭", "무난"
+    ]
+
+    energetic_keywords = [
+        "잘했어", "활기", "좋다", "의욕", "힘이나", "파이팅"
+    ]
+
+    tired_keywords = [
+        "기운없", "지쳐", "피곤", "힘들어", "쉬고싶", "지침"
+    ]
+
+    anxious_keywords = [
+        "불안", "걱정", "어떡하", "긴장", "초조", "불편"
+    ]
+
+    pattern_keywords = [
+        "기운", "힘이없어", "컨디션", "어지러",
+        "몸이안좋아", "먹기싫어", "잠이안와"
+    ]
+
+    care_keywords = (
+        risk_keywords
+        + positive_keywords
+        + neutral_keywords
+        + energetic_keywords
+        + tired_keywords
+        + anxious_keywords
+        + pattern_keywords
+    )
+
+    if any(kw in text_clean for kw in care_keywords):
+        return {**state, "intent": "care"}
+
+
+
+    # ------------------------------
+    # FALLBACK
+    # ------------------------------
+    return {**state, "intent": "fallback"}
