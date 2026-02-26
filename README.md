@@ -36,12 +36,3 @@ LangGraph를 활용하여 대화의 흐름을 구조화했습니다. 단순한 �
 
 TTS 기술을 사용하여 음성으로 챗봇과 대화가 가능하도록 하였습니다. 
 
-📁 프로젝트 구조  (Project Structure)
-Plaintext
-.
-├── myrumi-backend          # Spring Boot 기반 메인 서버 (Data & Orchestration)
-│   ├── domain/conversation # 대화 컨텍스트 구성 및 AI 서버 통신
-│   └── domain/schedule     # 시니어 맞춤형 일정 관리 로직
-└── MyRumi-ChatAI-main      # FastAPI 기반 AI 서버 (Intelligence & Reasoning)
-    ├── app/graph           # LangGraph 기반 CMC 모듈형 구조 설계
-    └── main.py             # 하이브리드 추론 엔드포인트
